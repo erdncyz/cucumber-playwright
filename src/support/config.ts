@@ -7,8 +7,12 @@ import { LaunchOptions } from '@playwright/test';
 // TR: Browser örneğinin gecikme süresi (milisaniye cinsinden, debug için kullanışlı) | EN: Browser instance delay in milliseconds (useful for debugging)
 const BROWSER_SLOW_MO = parseInt(process.env.BROWSER_SLOW_MO ?? '0', 10);
 
+// TR: Headless modu (false = browser görünür açılır) | EN: Headless mode (false = browser opens visibly)
+const HEADLESS = process.env.HEADLESS !== 'false';
+
 // TR: Media stream desteği için browser başlangıç parametreleri | EN: Browser launch arguments for media stream support
 const browserOptions: LaunchOptions = {
+  headless: HEADLESS,
   slowMo: BROWSER_SLOW_MO,
   args: [
     '--use-fake-ui-for-media-stream',
