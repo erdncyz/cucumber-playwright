@@ -217,6 +217,36 @@ Feature dosyasına aşağıdaki adımı ekle:
 Then debug
 ```
 
+## 🤖 Playwright Agent CLI Entegrasyonu
+
+Playwright Agent CLI, bu projedeki Cucumber testlerinin yerine geçmez. Onu tarayıcı akışlarını hızlıca keşfetmek, bir kullanıcı yolunu agent ile denemek ve etkileşimleri doğrulamak için ayrı bir araç olarak kullanırsın.
+
+### Gereksinimler
+- Playwright Agent CLI için Node.js 20 veya daha yeni bir sürüm gerekir.
+- Proje testleri yine mevcut `npm run test` / `npm run debug` akışıyla çalışır.
+
+### Kurulum
+```bash
+npm install -g @playwright/cli@latest
+playwright-cli install --skills
+```
+
+### Hızlı kullanım
+```bash
+playwright-cli open https://hedef-site.com --headed
+```
+
+### Bu projede ne için kullanılır?
+- Yeni bir akışı hızlıca keşfetmek
+- Bir sayfadaki elementleri agent ile etkileşimli test etmek
+- Cucumber step’lerini yazmadan önce davranışı doğrulamak
+
+### Not
+İstersen aynı oturumu ayırmak için ortam değişkeni kullanabilirsin:
+```bash
+PLAYWRIGHT_CLI_SESSION=cucumber-playwright playwright-cli open https://hedef-site.com
+```
+
 ## 📊 Raporlar
 
 ### HTML Rapor (Varsayılan)
@@ -481,6 +511,35 @@ npm run video
 Add this step in your feature file:
 ```gherkin
 Then debug
+```
+
+## 🤖 Playwright Agent CLI Integration
+
+Playwright Agent CLI does not replace the Cucumber test flow in this repo. Use it as a separate tool to quickly explore browser flows, try a user journey with an agent, and validate interactions.
+
+### Requirements
+- Playwright Agent CLI requires Node.js 20 or newer.
+- Project tests still run through the existing `npm run test` / `npm run debug` flow.
+
+### Install
+```bash
+npm install -g @playwright/cli@latest
+playwright-cli install --skills
+```
+
+### Quick start
+```bash
+playwright-cli open https://your-site.com --headed
+```
+
+### What to use it for in this project
+- Quickly exploring a new flow
+- Interacting with page elements through an agent
+- Validating behavior before writing Cucumber steps
+
+### Optional session isolation
+```bash
+PLAYWRIGHT_CLI_SESSION=cucumber-playwright playwright-cli open https://your-site.com
 ```
 
 ## 📊 Reports
