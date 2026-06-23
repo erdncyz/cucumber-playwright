@@ -14,7 +14,6 @@ import { ensureDir } from 'fs-extra';
 // TR: Sabitler | EN: Constants
 const TRACES_DIR = 'traces';
 const SCREENSHOTS_DIR = 'screenshots';
-const VIEWPORT = { width: 1200, height: 800 };
 
 // TR: Global browser örneği | EN: Global browser instance
 let browser: Browser;
@@ -66,7 +65,7 @@ Before(async function (this: ICustomWorld, { pickle }) {
   this.context = await browser.newContext({
     acceptDownloads: true,
     recordVideo: process.env.PWVIDEO ? { dir: SCREENSHOTS_DIR } : undefined,
-    viewport: VIEWPORT
+    viewport: config.VIEWPORT
   });
 
   this.server = await request.newContext({

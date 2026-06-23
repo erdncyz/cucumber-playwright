@@ -66,6 +66,38 @@ cucumber-playwright/
 ### `features/`
 - Gherkin formatında yazılmış test senaryoları (.feature dosyaları)
 
+## ⚙️ Kurulum (Installation)
+
+### Gereksinimler (Requirements)
+- **Node.js**: v14 veya daha yeni
+- **npm**: v6 veya daha yeni
+- **Git**: Versiyon kontrol için
+
+### 1️⃣ Projeyi Klonla
+```bash
+git clone https://github.com/erdncyz/cucumber-playwright.git
+cd cucumber-playwright
+```
+
+### 2️⃣ Bağımlılıkları Kur
+```bash
+npm install
+```
+
+### 3️⃣ Playwright Browser'larını Kur
+```bash
+npx playwright install
+```
+
+### 4️⃣ Testleri Çalıştır
+```bash
+npm run test
+```
+
+✅ Testler başarıyla başlamalı!
+
+---
+
 ## 🌐 Browser Seçimi
 
 Varsayılan olarak **Chromium** kullanılır. Değiştirmek için:
@@ -89,6 +121,10 @@ npm run test
 | Değişken | Açıklama | Örnek |
 |----------|----------|-------|
 | `BROWSER` | Hangi browserda çalışacağı | `chromium`, `firefox`, `webkit`, `chrome`, `msedge` |
+| `HEADLESS` | Browser görünür açılsın mı | `false` (görünür), `true` (arka planda) |
+| `VIEWPORT` | Pencere boyutu | `null` (maksimize), `1920` (custom) |
+| `VIEWPORT_WIDTH` | Genişlik (px) | `1920` |
+| `VIEWPORT_HEIGHT` | Yükseklik (px) | `1080` |
 | `BASE_URL` | Test edilecek website | `https://example.com` |
 | `BASE_API_URL` | API endpoint | `https://api.example.com` |
 | `PWVIDEO` | Video kayıt etme | `1` (video kaydeder) |
@@ -121,6 +157,36 @@ npm run only
 ```bash
 npm run test:parallel
 ```
+
+### Browser Açık Tutarak Çalıştırma
+```bash
+HEADLESS=false npm run test
+```
+- Browser görünür açılır
+- İşlemleri izleyebilirsiniz
+
+### Browser Maksimize Olarak Çalıştırma
+```bash
+HEADLESS=false VIEWPORT=null npm run test
+```
+- Browser maksimum boyutla açılır
+- Full screen görüntü elde edersiniz
+
+### Yavaş Çalıştırma (Her Adımı Takip Etmek İçin)
+```bash
+HEADLESS=false BROWSER_SLOW_MO=1000 npm run test
+```
+- Browser açık
+- Her adım 1 saniye bekler
+- Adım adım izleyebilirsiniz
+
+### Maksimize + Yavaş + Firefox
+```bash
+HEADLESS=false VIEWPORT=null BROWSER_SLOW_MO=1000 BROWSER=firefox npm run test
+```
+- Firefox'ta maksimize
+- Her adım 1 saniye bekleme
+- Detaylı gözlem yapabilirsiniz
 
 ## 🐛 Debug Etme
 
@@ -271,6 +337,38 @@ cucumber-playwright/
 ### `features/`
 - Test scenarios written in Gherkin format (.feature files)
 
+## ⚙️ Installation & Setup
+
+### Requirements
+- **Node.js**: v14 or newer
+- **npm**: v6 or newer
+- **Git**: For version control
+
+### 1️⃣ Clone Repository
+```bash
+git clone https://github.com/erdncyz/cucumber-playwright.git
+cd cucumber-playwright
+```
+
+### 2️⃣ Install Dependencies
+```bash
+npm install
+```
+
+### 3️⃣ Install Playwright Browsers
+```bash
+npx playwright install
+```
+
+### 4️⃣ Run Tests
+```bash
+npm run test
+```
+
+✅ Tests should start successfully!
+
+---
+
 ## 🌐 Browser Selection
 
 By default **Chromium** is used. To change it:
@@ -294,6 +392,10 @@ npm run test
 | Variable | Description | Example |
 |----------|-------------|---------|
 | `BROWSER` | Which browser to use | `chromium`, `firefox`, `webkit`, `chrome`, `msedge` |
+| `HEADLESS` | Browser visible or headless | `false` (visible), `true` (background) |
+| `VIEWPORT` | Window size | `null` (maximize), `1920` (custom) |
+| `VIEWPORT_WIDTH` | Width (px) | `1920` |
+| `VIEWPORT_HEIGHT` | Height (px) | `1080` |
 | `BASE_URL` | Website to test | `https://example.com` |
 | `BASE_API_URL` | API endpoint | `https://api.example.com` |
 | `PWVIDEO` | Record video | `1` (records video) |
@@ -317,15 +419,40 @@ npm run test features/playwright.feature
 npm run cucumber -- --tags @foo
 ```
 
-### Run only @only tagged tests
-```bash
-npm run only
-```
-
 ### Run tests in parallel
 ```bash
 npm run test:parallel
 ```
+
+### Run Tests with Browser Visible
+```bash
+HEADLESS=false npm run test
+```
+- Browser opens visibly
+- You can watch interactions
+
+### Run Tests with Browser Maximized
+```bash
+HEADLESS=false VIEWPORT=null npm run test
+```
+- Browser opens at maximum size
+- Full screen view
+
+### Run Tests in Slow Motion (Step-by-Step)
+```bash
+HEADLESS=false BROWSER_SLOW_MO=1000 npm run test
+```
+- Browser visible
+- Each step waits 1 second
+- Easy to follow step-by-step
+
+### Run Tests Maximized + Slow + Firefox
+```bash
+HEADLESS=false VIEWPORT=null BROWSER_SLOW_MO=1000 BROWSER=firefox npm run test
+```
+- Firefox maximized
+- Each step waits 1 second
+- Detailed observation
 
 ## 🐛 Debugging
 
