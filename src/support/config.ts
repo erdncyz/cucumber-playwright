@@ -1,0 +1,50 @@
+import { LaunchOptions } from '@playwright/test';
+
+// ============================================================================
+// TR: Browser Konfigürasyonu | EN: Browser Configuration
+// ============================================================================
+
+// TR: Browser örneğinin gecikme süresi (milisaniye cinsinden, debug için kullanışlı) | EN: Browser instance delay in milliseconds (useful for debugging)
+const BROWSER_SLOW_MO = parseInt(process.env.BROWSER_SLOW_MO ?? '0', 10);
+
+// TR: Media stream desteği için browser başlangıç parametreleri | EN: Browser launch arguments for media stream support
+const browserOptions: LaunchOptions = {
+  slowMo: BROWSER_SLOW_MO,
+  args: [
+    '--use-fake-ui-for-media-stream',
+    '--use-fake-device-for-media-stream'
+  ],
+  firefoxUserPrefs: {
+    'media.navigator.streams.fake': true,
+    'media.navigator.permission.disabled': true
+  }
+};
+
+// ============================================================================
+// TR: Uygulama Konfigürasyonu | EN: Application Configuration
+// ============================================================================
+
+interface Config {
+  browser: 'chromium' | 'firefox' | 'webkit' | 'msedge' | 'chrome';
+  browserOptions: LaunchOptions;
+  BASE_URL: string;
+  IMG_THRESHOLD: { threshold: number };
+  BASE_API_URL: string;
+}
+
+export const config: Config = {
+  // TR: Browser türü seçimi (varsayılan: chromium) | EN: Browser type selection (default: chromium)
+  browser: (process.env.BROWSER ?? 'chromium') as Config['browser'],
+
+  // TR: Browser başlangıç konfigürasyonu | EN: Browser launch configuration
+  browserOptions,
+
+  // TR: Test edilecek ana uygulamanın URL'si | EN: Main application URL for testing
+  BASE_URL: process.env.BASE_URL ?? 'https://playwright.dev',
+
+  // TR: Görüntü karşılaştırma eşiği (0.4 = %40 farka izin ver) | EN: Image comparison threshold (0.4 = allows 40% difference)
+  IMG_THRESHOLD: { threshold: 0.4 },
+
+  // TR: API uç noktası temel URL'si | EN: API endpoint base URL
+  BASE_API_URL: process.env.BASE_API_URL ?? 'https://catfact.ninja/'
+};

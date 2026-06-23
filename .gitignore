@@ -1,0 +1,11 @@
+node_modules/
+reports/
+traces/
+screenshots/
+*.log
+.DS_Store
+.env
+.env.local
+*.swp
+*.swo
+*~
